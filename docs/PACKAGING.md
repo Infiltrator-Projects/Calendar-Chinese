@@ -17,4 +17,4 @@ The release workflow installs and tests the exact native `.run` on Ubuntu 24.04,
 
 The package installs only its qualified native `.so` and an illustrated public `.pdf`. Source audits, development files, and build evidence remain in GitHub or Debian package control metadata, not in native resource directories.
 
-The package uses the pinned Common manual renderer with `docs/GUIDE.json`. Build prerequisites include `jq` and Ghostscript (`ps2pdf`); neither is installed as provider payload.
+The release includes the verified `docs/GUIDE.pdf`. Maintainers refresh it from `docs/GUIDE.json` with `python3 common/tools/prepare-temporal-release.py` before committing a documentation change. Portable and native builds verify and copy the PDF directly.
