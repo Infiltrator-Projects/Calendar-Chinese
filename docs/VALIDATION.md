@@ -23,6 +23,8 @@ The comparison verifies that splitting and copying the code preserved the existi
 
 No Common files are removed or modified by this copy. See [source record](../SOURCE.md) and [machine-readable results](../VALIDATION-RESULTS.json) for exact evidence and host limitations.
 
-## Owned lunar chronology requalification
+## Current chronology
 
-Provider-owned Chinese lunisolar year data for 1900–2100, independently checked against the HKO 1901–2100 published tables; ICU supplies locale text and the retained projection outside that year table. The current implementation and test counts are described in `FORENSIC-AUDIT.md`. Initial extraction hashes and copy-comparison results remain historical provenance.
+This calendar calculates new moons and solar terms locally. Month eleven contains the December solstice. When thirteen lunar months separate two solstice months, the first month without a principal solar term repeats the previous month number.
+
+The Chinese calendar matches 73,049 daily checks from 1901 to 2100. The Hong Kong Observatory published 73,048 of the dates. The entry for 30 December 2069 follows from its two neighbours. Run `make audit-authorities` for the full comparison. The copy records above describe the original extraction.

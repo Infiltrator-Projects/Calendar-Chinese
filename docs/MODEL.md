@@ -7,40 +7,18 @@
 | Canonical compiled name | `Traditional Chinese Lunisolar Calendar.so` |
 | Intended installation | `/System/Resources/Calendars/Traditional Chinese Lunisolar Calendar.so` |
 
-## Maintained model
+## Calculation
 
-Provider-owned Chinese lunisolar year data for 1900–2100, independently checked against the HKO 1901–2100 published tables; Outside the year table, the provider derives new moons and winter solstices from solar and lunar longitude. A thirteenth month repeats the previous month number at the first month without a principal solar term. These extended dates are model projections.
+This calendar calculates new moons and solar terms locally. Month eleven contains the December solstice. When thirteen lunar months separate two solstice months, the first month without a principal solar term repeats the previous month number.
 
-## Historical scope / fidelity limitation
+The model assigns solar terms to days at UTC+8. For new moons from 1912 through 1928 it uses Beijing mean time (7 h 45 min 40 s east of Greenwich). This distinction reproduces the recorded midnight boundaries in 1914, 1916 and 1920.
 
-**Implemented interpretation:** Traditional Chinese lunisolar computation.
+The phase calculation uses the new-moon series in chapter 49 of *Astronomical Algorithms* and the [NASA estimates of TT minus UT](https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html). The midnight date follows from the conjunction time after conversion to local time. The provider determines the principal terms from apparent solar longitude at local midnight. Serial zero denotes the new moon in January 2000. Serials −1249 through 1262 cover 1900–2100 with a margin for the solstices. Farther from the modern interval the provider uses its extended solar and lunar longitude model.
 
-**Fidelity boundary:** Historical local astronomical reforms and locations are not independently certified by retrospective model results.
+## Navigation
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+Month steps include leap months. Year steps from a leap month missing in the destination year select the following ordinary month. The day is limited to the destination month length. Unsupported inputs leave caller output unchanged.
 
-## Observable behaviour
+## Limits
 
-The provider owns fields, localized formatting, period starts and navigation. Field extraction determines the supported date domain; every other operation must reject the same invalid input. Switching calendar presentation cannot rewrite canonical instants or event ordering.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source copy status
-
-The model-specific implementation and required helpers are now copied into this repository. Its behaviour was compared with the original Common 1.19.78 provider; this adds copy-regression evidence, not a new independent historical audit. See [source provenance](../SOURCE.md) and [validation results](../VALIDATION-RESULTS.json). The original Common implementation remains in place.
-
-## Display and dependencies
-
-The module uses its own calculated fields for all five display formats. It uses GLib and the system C library, with no ICU build or runtime requirement. Month and era data are part of the provider. English is the fallback for calendar-specific names without a matching translation.
+The Chinese calendar matches 73,049 daily checks from 1901 to 2100. The Hong Kong Observatory published 73,048 of the dates. The entry for 30 December 2069 follows from its two neighbours. See [the test record](FORENSIC-AUDIT.md) for details. Offsets are conventions of this model. Projection outside the checked range does not establish an official historical or future date.

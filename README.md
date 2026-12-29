@@ -2,9 +2,11 @@
 
 **InfiltratorOS calendar resource** · **Stable ID:** `chinese` · **Module:** `Traditional Chinese Lunisolar Calendar.so`
 
-Provider-owned Chinese lunisolar year data for 1900–2100, independently checked against the HKO 1901–2100 published tables; ICU supplies locale text and the retained projection outside that year table.
+This calendar calculates new moons and solar terms locally. Month eleven contains the December solstice. When thirteen lunar months separate two solstice months, the first month without a principal solar term repeats the previous month number.
 
-**Historical scope/accuracy:** Historical local astronomical reforms and locations are not independently certified by retrospective ICU results.
+The Chinese calendar matches 73,049 daily checks from 1901 to 2100. The Hong Kong Observatory published 73,048 of the dates. The entry for 30 December 2069 follows from its two neighbours.
+
+**Historical scope/accuracy:** Historical local astronomical reforms and locations are not independently certified by this model.
 
 **Intended installation:** `/System/Resources/Calendars/Traditional Chinese Lunisolar Calendar.so` (case-sensitive)
 
@@ -36,7 +38,7 @@ See [source provenance and build details](SOURCE.md), [source manifest](SOURCE-M
 
 ## Independent forensic audit
 
-See [audit findings](docs/FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
+See [audit findings](docs/FORENSIC-AUDIT.md) for the date checks and their limits. A successful build is not a historical-accuracy certificate.
 
 ## Release and installation
 
