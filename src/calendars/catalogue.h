@@ -2,5 +2,4 @@
 /* Resource-owned descriptors; stable IDs are never array positions. */
 #define RESOURCE_ID "chinese"
 #define RESOURCE_MODE CALENDAR_CALENDAR_MODE_CHINESE
-#define RESOURCE_FAMILY_ICU 1
 #define RESOURCE_KEYWORD "chinese"

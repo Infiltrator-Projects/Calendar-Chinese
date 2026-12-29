@@ -2,4 +2,3 @@
 /* Exactly one provider is selected in this repository. */
 #define INFILTRATR_TEMPORAL_DISPLAY_NAME "Traditional Chinese Lunisolar Calendar"
 #define RESOURCE_CHINESE 1
-#define RESOURCE_FAMILY_ICU 1

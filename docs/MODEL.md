@@ -9,13 +9,13 @@
 
 ## Maintained model
 
-Provider-owned Chinese lunisolar year data for 1900–2100, independently checked against the HKO 1901–2100 published tables; ICU supplies locale text and the retained projection outside that year table.
+Provider-owned Chinese lunisolar year data for 1900–2100, independently checked against the HKO 1901–2100 published tables; Outside the year table, the provider derives new moons and winter solstices from solar and lunar longitude. A thirteenth month repeats the previous month number at the first month without a principal solar term. These extended dates are model projections.
 
 ## Historical scope / fidelity limitation
 
 **Implemented interpretation:** Traditional Chinese lunisolar computation.
 
-**Fidelity boundary:** Historical local astronomical reforms and locations are not independently certified by retrospective ICU results.
+**Fidelity boundary:** Historical local astronomical reforms and locations are not independently certified by retrospective model results.
 
 This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
 
@@ -40,3 +40,7 @@ The model and boundary above are documented from the current resource build map,
 ## Source copy status
 
 The model-specific implementation and required helpers are now copied into this repository. Its behaviour was compared with the original Common 1.19.78 provider; this adds copy-regression evidence, not a new independent historical audit. See [source provenance](../SOURCE.md) and [validation results](../VALIDATION-RESULTS.json). The original Common implementation remains in place.
+
+## Display and dependencies
+
+The module uses its own calculated fields for all five display formats. It uses GLib and the system C library, with no ICU build or runtime requirement. Month and era data are part of the provider. English is the fallback for calendar-specific names without a matching translation.
