@@ -1,6 +1,6 @@
 # Traditional Chinese Lunisolar Calendar · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 The Chinese lunisolar calendar reconciles lunar months with the solar year. The conjunction is shuò. The twenty-four solar terms divide the ecliptic into 15° intervals. The twelve principal terms, zhōngqì, are at multiples of 30°. The winter solstice, Dōngzhì, fixes month eleven. The Heavenly Stems and Earthly Branches advance together in a cycle of sixty.
 
