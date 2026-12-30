@@ -4,6 +4,7 @@ The Chinese lunisolar calendar reconciles lunar months with the solar year. The 
 
 The InfiltratorOS calendar resource `chinese` implements the rules in the [Traditional Chinese Lunisolar Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=20) from page 20
 - [Source history](SOURCE.md)
 
 ## Build and verify
