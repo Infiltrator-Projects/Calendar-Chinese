@@ -1,5 +1,0 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-/* Resource-owned descriptors; stable IDs are never array positions. */
-#define RESOURCE_ID "chinese"
-#define RESOURCE_MODE CALENDAR_CALENDAR_MODE_CHINESE
-#define RESOURCE_KEYWORD "chinese"

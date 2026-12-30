@@ -1,3 +1,5 @@
+> Historical notes for the previous implementation at `254caed80cc3`. See the [current build and test](../README.md#build-and-test).
+
 # Traditional Chinese Lunisolar Calendar — copy validation
 
 ## Completed checks
