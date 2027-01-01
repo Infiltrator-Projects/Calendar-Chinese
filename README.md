@@ -23,3 +23,7 @@ The portable resource is `build/Traditional Chinese Lunisolar Calendar.so`. Use 
 ## Model boundary
 
 The offline almanac derives from the project’s Hong Kong Observatory transcription. The day number for 30 December 2069 was inferred from adjacent published days 16 and 18. Future computed dates can change when conjunctions near midnight are refined. The rows represent published evidence within their stated dates. The astronomical projection is a separate specification.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Calendars/Traditional Chinese Lunisolar.so` and `/System/Resources/Manuals/Calendars/Traditional Chinese Lunisolar.pdf`. The package identifier remains `calendar-chinese`.
